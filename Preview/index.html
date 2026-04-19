@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetireProgress Preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">RetireProgress</p>
+        <h1>退休进度 App 可视化预览</h1>
+        <p class="subtitle">现代金融感、克制留白、无 AI 味。当前展示首页、资金录入页、情景模拟页三个关键界面。</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-stat">MVP</div>
+        <div class="hero-label">本地存储 / 无登录 / iPhone Only</div>
+      </div>
+    </header>
+
+    <main class="phones">
+      <section class="phone">
+        <div class="status-bar">
+          <span>09:41</span>
+          <span>●●●</span>
+        </div>
+        <div class="screen">
+          <div class="screen-header">
+            <div>
+              <h2>退休进度</h2>
+              <p>离财务退休还有多远</p>
+            </div>
+            <button class="icon-btn">⚙</button>
+          </div>
+
+          <div class="card primary-card">
+            <div class="card-topline">当前退休进度</div>
+            <div class="big-number">42%</div>
+            <div class="progress-track"><span></span></div>
+            <div class="stat-list">
+              <div><span>可退休资金</span><strong>¥2,400,000</strong></div>
+              <div><span>目标资金</span><strong>¥6,000,000</strong></div>
+              <div><span>还差</span><strong>¥3,600,000</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <div>
+                <div class="card-title">预计财务退休</div>
+                <div class="card-value">2047 年</div>
+              </div>
+              <span class="trend good">提前 8 个月</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">法定退休年龄对照</div>
+            <div class="mini-stats">
+              <div><span>法定退休</span><strong>2052 年</strong></div>
+              <div><span>财务退休</span><strong>2047 年</strong></div>
+            </div>
+            <p class="status good">你有机会提前退休</p>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <div class="card-title">资金构成</div>
+              <span class="linkish">更新资金</span>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>银行储蓄</span><div class="bar"><i style="width: 33%"></i></div><strong>33%</strong></div>
+              <div class="bar-row"><span>股票和基金</span><div class="bar"><i style="width: 56%"></i></div><strong>56%</strong></div>
+              <div class="bar-row"><span>其他资金</span><div class="bar"><i style="width: 11%"></i></div><strong>11%</strong></div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <span class="active">首页</span>
+            <span>资金</span>
+            <span>模拟</span>
+            <span>设置</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone">
+        <div class="status-bar">
+          <span>09:41</span>
+          <span>●●●</span>
+        </div>
+        <div class="screen">
+          <div class="screen-header">
+            <div>
+              <h2>资金录入</h2>
+              <p>系统自动汇总可退休资金</p>
+            </div>
+            <button class="icon-btn">?</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">当前资金汇总</div>
+            <div class="mini-stats">
+              <div><span>可退休资金</span><strong>¥2,400,000</strong></div>
+              <div><span>谨慎展示</span><strong>¥300,000</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">推荐计入</div>
+            <div class="input-row"><label>银行活期储蓄</label><input value="120000" /></div>
+            <div class="input-row"><label>银行定期存款</label><input value="300000" /></div>
+            <div class="input-row"><label>股票账户</label><input value="500000" /></div>
+            <div class="input-row"><label>ETF</label><input value="250000" /></div>
+            <div class="input-row"><label>公募基金</label><input value="180000" /></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">谨慎计入</div>
+            <div class="input-row"><label>养老金账户</label><input placeholder="仅展示" /></div>
+            <div class="input-row"><label>保单现金价值</label><input placeholder="仅展示" /></div>
+          </div>
+
+          <button class="cta">保存并更新结果</button>
+        </div>
+      </section>
+
+      <section class="phone">
+        <div class="status-bar">
+          <span>09:41</span>
+          <span>●●●</span>
+        </div>
+        <div class="screen">
+          <div class="screen-header">
+            <div>
+              <h2>情景模拟</h2>
+              <p>改一个条件，看看会怎样</p>
+            </div>
+            <button class="icon-btn">↺</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">当前方案</div>
+            <div class="mini-stats">
+              <div><span>当前进度</span><strong>42%</strong></div>
+              <div><span>财务退休</span><strong>2047 年</strong></div>
+            </div>
+          </div>
+
+          <div class="card slider-card">
+            <div class="slider-row">
+              <div>
+                <div class="card-title">每月退休储备</div>
+                <strong>¥6,000</strong>
+              </div>
+              <div class="stepper"><button>-</button><button>+</button></div>
+            </div>
+            <div class="slider-row">
+              <div>
+                <div class="card-title">退休后月支出</div>
+                <strong>¥12,000</strong>
+              </div>
+              <div class="stepper"><button>-</button><button>+</button></div>
+            </div>
+            <div class="slider-row">
+              <div>
+                <div class="card-title">退休提款比例</div>
+                <strong>4.0%</strong>
+              </div>
+              <div class="stepper"><button>-</button><button>+</button></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">模拟结果</div>
+            <div class="mini-stats">
+              <div><span>目标资金</span><strong>¥5,200,000</strong></div>
+              <div><span>财务退休</span><strong>2044 年</strong></div>
+            </div>
+            <p class="status good">这组调整可以让你提前 3 年达到财务退休</p>
+          </div>
+
+          <button class="cta">应用这组参数</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
