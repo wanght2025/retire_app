@@ -90,7 +90,7 @@ MVP 阶段字段分为 4 类：
 
 | 字段 ID | 字段名称 | 类型 | 必填 | 默认值 | 页面 | 参与计算 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `retirement_withdrawal_rate` | 退休提款比例 | percentage | 是 | 4% | 结果说明、设置、模拟 | 是 | 系统默认参数，用于估算目标退休资金，专业上对应安全提取率 |
+| `retirement_withdrawal_rate` | 退休年支取比例 | percentage | 是 | 4% | 结果说明、设置、模拟 | 是 | 系统默认参数，用于估算目标退休资金，专业上对应安全提取率 |
 | `annual_retirement_spending` | 年退休支出 | currency | 否 | 系统计算 | 设置、结果页 | 是 | 由退休后月支出乘以 12 得出 |
 
 ## 6. 计算结果字段
@@ -102,7 +102,7 @@ MVP 阶段字段分为 4 类：
 | `retirement_available_assets` | 可退休资金 | currency | 否 | 系统计算 | 首页、结果页、资金录入 | 是 | 推荐计入项和被纳入结果的资产汇总后的金额；MVP 默认不纳入谨慎计入项 |
 | `recommended_assets_total` | 推荐计入合计 | currency | 否 | 系统计算 | 资金录入 | 否 | 推荐计入字段合计 |
 | `cautious_assets_total` | 谨慎计入合计 | currency | 否 | 系统计算 | 资金录入 | 否 | 谨慎计入字段合计 |
-| `retirement_target_amount` | 目标退休资金 | currency | 否 | 系统计算 | 首页、结果页、模拟 | 是 | 年退休支出除以退休提款比例后的金额 |
+| `retirement_target_amount` | 目标退休资金 | currency | 否 | 系统计算 | 首页、结果页、模拟 | 是 | 年退休支出除以退休年支取比例后的金额 |
 | `retirement_progress_ratio` | 退休进度 | percentage | 否 | 系统计算 | 首页、结果页 | 是 | 可退休资金除以目标退休资金 |
 | `financial_retirement_year` | 财务退休年份 | integer | 否 | 系统计算 | 首页、结果页、模拟 | 是 | 预测首次达到目标退休资金的年份 |
 | `financial_retirement_age` | 财务退休年龄 | number | 否 | 系统计算 | 首页、结果页 | 是 | 预测首次达到目标时用户年龄 |

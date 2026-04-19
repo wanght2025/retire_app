@@ -40,7 +40,6 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                header
                 progressCard
                 retirementTimeCard
                 statutoryCard
@@ -54,29 +53,42 @@ struct HomeView: View {
         .navigationBarTitleDisplayMode(.large)
     }
     
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("离财务退休还有多远")
-                .foregroundStyle(AppTheme.mutedText)
-            Text("按默认 4% 退休提款比例估算")
-                .font(.footnote)
-                .foregroundStyle(AppTheme.mutedText)
-        }
-    }
-    
     private var progressCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("当前退休进度")
-                .font(.headline)
-            Text(progress.asPercent())
-                .font(.system(size: 42, weight: .bold, design: .rounded))
-                .foregroundStyle(AppTheme.primary)
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("退休进度")
+                        .font(.headline)
+                        .foregroundStyle(Color.white.opacity(0.88))
+                    Text(progress.asPercent())
+                        .font(.system(size: 48, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                    Text(progressSubtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.78))
+                }
+                Spacer()
+                Text("4% 年支取")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Color.white.opacity(0.16))
+                    .foregroundStyle(.white)
+                    .clipShape(Capsule())
+            }
+
             ProgressBar(value: progress)
-            StatRow(label: "当前可退休资金", value: includedAssets.asRMB())
-            StatRow(label: "目标退休资金", value: targetAmount.asRMB())
-            StatRow(label: "距离目标还差", value: max(targetAmount - includedAssets, 0).asRMB())
+
+            VStack(spacing: 12) {
+                heroStatRow(label: "当前可退休资金", value: includedAssets.asRMB())
+                heroStatRow(label: "目标退休资金", value: targetAmount.asRMB())
+                heroStatRow(label: "距离目标还差", value: max(targetAmount - includedAssets, 0).asRMB())
+            }
         }
-        .appCardStyle()
+        .padding(22)
+        .background(AppTheme.heroGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .shadow(color: AppTheme.primary.opacity(0.18), radius: 24, x: 0, y: 12)
     }
     
     private var retirementTimeCard: some View {
@@ -100,6 +112,30 @@ struct HomeView: View {
             }
         }
         .appCardStyle()
+    }
+
+    private func heroStatRow(label: String, value: String) -> some View {
+        HStack {
+            Text(label)
+                .foregroundStyle(Color.white.opacity(0.78))
+            Spacer()
+            Text(value)
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
+        }
+        .font(.subheadline)
+    }
+
+    private var progressSubtitle: String {
+        if progress >= 1 {
+            "你已经达到财务退休条件"
+        } else if progress >= 0.7 {
+            "继续保持，已经很接近了"
+        } else if progress >= 0.35 {
+            "方向是对的，正在稳定推进"
+        } else {
+            "现在开始，也完全来得及"
+        }
     }
     
     private var statutoryCard: some View {

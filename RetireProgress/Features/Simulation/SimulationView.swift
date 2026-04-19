@@ -8,6 +8,7 @@ struct SimulationView: View {
     @State private var draftContribution: Double = 0
     @State private var draftSpending: Double = 0
     @State private var draftWithdrawalRate: Double = 0.04
+    @State private var showingWithdrawalInfo = false
     
     var currentAssets: Double {
         RetirementCalculator.recommendedAssetsTotal(from: assets)
@@ -39,7 +40,13 @@ struct SimulationView: View {
                 
                 simulationStepper(title: "每月退休储备", value: $draftContribution, step: 1000, format: .currency(code: "CNY"))
                 simulationStepper(title: "退休后月支出", value: $draftSpending, step: 1000, format: .currency(code: "CNY"))
-                simulationStepper(title: "退休提款比例", value: $draftWithdrawalRate, step: 0.005, format: .percent.precision(.fractionLength(1)))
+                simulationStepper(
+                    title: "退休年支取比例",
+                    infoAction: { showingWithdrawalInfo = true },
+                    value: $draftWithdrawalRate,
+                    step: 0.005,
+                    format: .percent.precision(.fractionLength(1))
+                )
                 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("模拟结果")
@@ -53,6 +60,11 @@ struct SimulationView: View {
         }
         .background(AppTheme.background)
         .navigationTitle("情景模拟")
+        .alert("退休年支取比例", isPresented: $showingWithdrawalInfo) {
+            Button("知道了", role: .cancel) {}
+        } message: {
+            Text("指退休后每年从退休资金中取出多少比例作为生活费")
+        }
         .onAppear {
             draftContribution = planning.monthlyNewContribution
             draftSpending = planning.monthlyRetirementSpending
@@ -60,10 +72,19 @@ struct SimulationView: View {
         }
     }
     
-    private func simulationStepper<F: FormatStyle>(title: String, value: Binding<Double>, step: Double, format: F) -> some View where F.FormatInput == Double, F.FormatOutput == String {
+    private func simulationStepper<F: FormatStyle>(title: String, infoAction: (() -> Void)? = nil, value: Binding<Double>, step: Double, format: F) -> some View where F.FormatInput == Double, F.FormatOutput == String {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.headline)
+            HStack(spacing: 6) {
+                Text(title)
+                    .font(.headline)
+                if let infoAction {
+                    Button(action: infoAction) {
+                        Image(systemName: "exclamationmark.circle")
+                            .foregroundStyle(AppTheme.accent)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
             Stepper(value: value, in: 0...1_000_000, step: step) {
                 Text(value.wrappedValue.formatted(format))
                     .font(.title3.bold())

@@ -14,6 +14,8 @@ struct OnboardingFlowView: View {
 
     @State private var stepIndex = 0
     @State private var slideFromTrailing = true
+    @State private var ambientMotion = false
+    @State private var contentPulse = false
 
     private let totalQuestionCount = 7
 
@@ -28,42 +30,67 @@ struct OnboardingFlowView: View {
             }
             .padding(20)
         }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 4.2).repeatForever(autoreverses: true)) {
+                ambientMotion = true
+            }
+            withAnimation(.easeInOut(duration: 1.8).repeatForever(autoreverses: true)) {
+                contentPulse = true
+            }
+        }
     }
 
     private var animatedBackground: some View {
         ZStack {
-            LinearGradient(
-                colors: [AppTheme.background, AppTheme.primarySoft.opacity(0.5)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            AppTheme.pageGradient
             .ignoresSafeArea()
 
             Circle()
-                .fill(AppTheme.primarySoft.opacity(0.45))
-                .frame(width: 260)
-                .offset(x: -130, y: -220)
+                .fill(AppTheme.primarySoft.opacity(0.7))
+                .blur(radius: 12)
+                .frame(width: 270)
+                .offset(x: ambientMotion ? -110 : -150, y: ambientMotion ? -200 : -240)
 
             Circle()
-                .fill(AppTheme.accent.opacity(0.1))
+                .fill(AppTheme.accent.opacity(0.12))
+                .blur(radius: 8)
                 .frame(width: 220)
-                .offset(x: 130, y: 260)
+                .offset(x: ambientMotion ? 120 : 155, y: ambientMotion ? 230 : 270)
+
+            RoundedRectangle(cornerRadius: 44, style: .continuous)
+                .fill(Color.white.opacity(0.38))
+                .frame(width: 180, height: 180)
+                .rotationEffect(.degrees(ambientMotion ? 16 : 4))
+                .offset(x: 145, y: -250)
         }
     }
 
     private var topProgress: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(stepIndex < totalQuestionCount ? "一步一步来，很快就能看到结果" : "你的初步退休答案")
-                .font(.headline)
-                .foregroundStyle(AppTheme.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Label("RetireProgress", systemImage: "sparkles")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(Color.white.opacity(0.72))
+                    .clipShape(Capsule())
+                Spacer()
+                Text(stepIndex < totalQuestionCount ? "第 \(stepIndex + 1) / \(totalQuestionCount) 题" : "结果页")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(AppTheme.mutedText)
+            }
 
-            ProgressView(value: progressValue)
-                .tint(AppTheme.accent)
+            Text(stepIndex < totalQuestionCount ? "把退休这件事，问得轻一点" : "先看一眼你的退休底稿")
+                .font(.system(size: 30, weight: .bold, design: .rounded))
+                .foregroundStyle(AppTheme.ink)
 
-            Text(stepIndex < totalQuestionCount ? "第 \(stepIndex + 1) / \(totalQuestionCount) 题" : "结果页")
-                .font(.footnote)
+            Text(stepIndex < totalQuestionCount ? "不用一次填很多，我们一题一题来。" : "这是根据你刚才的回答得出的初步结论。")
+                .font(.subheadline)
                 .foregroundStyle(AppTheme.mutedText)
+
+            ProgressBar(value: progressValue)
         }
+        .appGlassCardStyle()
     }
 
     @ViewBuilder
@@ -143,31 +170,62 @@ struct OnboardingFlowView: View {
         subtitle: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 20) {
+            HStack {
+                Text(stepMood)
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(AppTheme.accentSoft.opacity(0.95))
+                    .foregroundStyle(AppTheme.primary)
+                    .clipShape(Capsule())
+                Spacer()
+                Image(systemName: stepSymbol)
+                    .font(.title3)
+                    .foregroundStyle(AppTheme.primary.opacity(0.85))
+                    .scaleEffect(contentPulse ? 1.06 : 0.96)
+            }
+
             Text(title)
-                .font(.title3.bold())
-                .foregroundStyle(AppTheme.primary)
+                .font(.system(size: 31, weight: .bold, design: .rounded))
+                .foregroundStyle(AppTheme.ink)
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(AppTheme.mutedText)
             content()
+            quickHints
         }
-        .appCardStyle()
+        .appGlassCardStyle()
     }
 
     private func numberField(_ placeholder: String, text: Binding<String>, keyboard: UIKeyboardType) -> some View {
         TextField(placeholder, text: text)
             .keyboardType(keyboard)
-            .padding(14)
-            .background(AppTheme.background)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .font(.system(size: 26, weight: .semibold, design: .rounded))
+            .foregroundStyle(AppTheme.ink)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 18)
+            .background(Color.white.opacity(0.92))
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(AppTheme.divider, lineWidth: 1)
+            )
     }
 
     private var resultView: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("这是你的初步结果")
-                .font(.title3.bold())
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(AppTheme.accentSoft)
                 .foregroundStyle(AppTheme.primary)
+                .clipShape(Capsule())
+
+            Text(resultHeadline)
+                .font(.system(size: 31, weight: .bold, design: .rounded))
+                .foregroundStyle(AppTheme.ink)
 
             StatRow(label: "当前可退休资金", value: currentAssets.asRMB())
             StatRow(label: "目标退休资金", value: targetAmount.asRMB())
@@ -186,7 +244,7 @@ struct OnboardingFlowView: View {
                     .foregroundStyle(AppTheme.warning)
             }
         }
-        .appCardStyle()
+        .appGlassCardStyle()
     }
 
     private var footerActions: some View {
@@ -197,6 +255,9 @@ struct OnboardingFlowView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(AppTheme.primary)
+                .fontWeight(.semibold)
+                .frame(maxWidth: .infinity)
+                .controlSize(.large)
                 .disabled(!canMoveNext)
             } else {
                 Button("生成我的退休结果") {
@@ -204,6 +265,9 @@ struct OnboardingFlowView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(AppTheme.primary)
+                .fontWeight(.semibold)
+                .frame(maxWidth: .infinity)
+                .controlSize(.large)
             }
 
             HStack {
@@ -226,6 +290,66 @@ struct OnboardingFlowView: View {
 
     private var progressValue: Double {
         Double(min(stepIndex + 1, totalQuestionCount + 1)) / Double(totalQuestionCount + 1)
+    }
+
+    private var stepMood: String {
+        switch stepIndex {
+        case 0: "先暖个场"
+        case 1: "建立时间感"
+        case 2, 3, 4: "盘点资金"
+        case 5: "生活尺度"
+        case 6: "推进节奏"
+        default: "结果出炉"
+        }
+    }
+
+    private var stepSymbol: String {
+        switch stepIndex {
+        case 0: "person.crop.circle"
+        case 1: "calendar"
+        case 2: "building.columns"
+        case 3: "chart.line.uptrend.xyaxis"
+        case 4: "banknote"
+        case 5: "bag"
+        case 6: "arrow.up.forward.circle"
+        default: "flag.checkered"
+        }
+    }
+
+    @ViewBuilder
+    private var quickHints: some View {
+        if stepIndex >= 2 && stepIndex <= 6 {
+            HStack(spacing: 10) {
+                hintChip("可后面再改")
+                if stepIndex == 6 {
+                    hintChip("不知道就先填 0")
+                } else if stepIndex == 5 {
+                    hintChip("先填一个大概值")
+                } else {
+                    hintChip("大致金额就够了")
+                }
+            }
+        }
+    }
+
+    private func hintChip(_ title: String) -> some View {
+        Text(title)
+            .font(.caption.weight(.medium))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Color.white.opacity(0.9))
+            .foregroundStyle(AppTheme.mutedText)
+            .clipShape(Capsule())
+    }
+
+    private var resultHeadline: String {
+        if progress >= 1 {
+            "你已经摸到退休线了"
+        } else if progress >= 0.6 {
+            "离想退休的状态，已经不远"
+        } else {
+            "你的退休地图，已经有轮廓了"
+        }
     }
 
     private var canMoveNext: Bool {
